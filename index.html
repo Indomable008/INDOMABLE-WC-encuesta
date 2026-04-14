@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>INDOMABLE WC | Encuesta de Juegos</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Fondo cinematográfico con agujero negro -->
+    <div class="blackhole-bg"></div>
+    <div class="particles"></div>
+    
+    <div class="container">
+        <!-- Encabezado principal -->
+        <header class="hero">
+            <div class="glitch-container">
+                <h1 class="indomable-title glitch" data-text="INDOMABLE">INDOMABLE</h1>
+            </div>
+            <div class="subtitle">✦ W C ✦</div>
+            <div class="gamertag">⚡ PC ULTRA TOSTADORA 3000 ⚡</div>
+        </header>
+
+        <!-- Mensaje principal -->
+        <div class="message-card">
+            <p>🎬 <strong>¡Saludos, familia!</strong> 🎬</p>
+            <p>Tuve que pausar <strong>"Wall of Insanity"</strong> por un tiempo. Necesitaba un descanso y mi teléfono ya no tiene espacio para grabar (lo uso para el trabajo y muchas cosas más).</p>
+            <p>Mientras tanto, revisé mi <strong class="highlight">PC Ultra Tostadora 3000</strong> 😂 y encontré varios juegos que quiero compartir.</p>
+            <p class="gold">🎮 ¡Es hora de la encuesta! Vota por el juego que quieres que juegue PRIMERO 🎮</p>
+        </div>
+
+        <!-- Contador regresivo -->
+        <div class="countdown-section">
+            <h3>⏰ LA ENCUESTA CIERRA EN:</h3>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item"><span id="days">00</span><span>DÍAS</span></div>
+                <div class="countdown-item"><span id="hours">00</span><span>HORAS</span></div>
+                <div class="countdown-item"><span id="minutes">00</span><span>MINUTOS</span></div>
+                <div class="countdown-item"><span id="seconds">00</span><span>SEGUNDOS</span></div>
+            </div>
+        </div>
+
+        <!-- Título de la encuesta -->
+        <div class="poll-title">
+            <h2>⚔️ VOTA POR TU JUEGO FAVORITO ⚔️</h2>
+            <p class="poll-info">💡 Haz clic en la imagen para verla más grande | <strong class="warning">🔴 SOLO 1 VOTO POR PERSONA 🔴</strong></p>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Cargando encuesta...</p>
+        </div>
+
+        <!-- Grid de juegos (se llena con JavaScript) -->
+        <div class="games-grid" id="gamesGrid"></div>
+
+        <!-- Mensaje de éxito después de votar -->
+        <div id="voteMessage" class="vote-message" style="display: none;"></div>
+
+        <!-- Mensaje si ya votó -->
+        <div id="alreadyVotedMessage" class="already-voted-message" style="display: none;">
+            <div class="alert-box">
+                <span class="alert-icon">✅</span>
+                <div>
+                    <strong>¡Ya votaste anteriormente!</strong><br>
+                    Gracias por participar. Solo se permite 1 voto por persona.<br>
+                    Puedes ver los resultados en tiempo real.
+                </div>
+            </div>
+        </div>
+
+        <!-- Total de votos -->
+        <div class="total-votes" id="totalVotes">🎯 Total de votos: 0</div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>✨ Gracias por el apoyo, familia. ¡Vamos a armar una comunidad bien bacana! ✨</p>
+            <p class="signature">⚡ El que gana se juega — nos vemos en el próximo video ⚡</p>
+            <p class="small">💬 ¿Sugerencias de otros juegos? Déjalas en los comentarios de YouTube 💬</p>
+        </footer>
+    </div>
+
+    <!-- Modal para ver imágenes ampliadas -->
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <img class="modal-image" id="modalImage" src="" alt="Imagen ampliada">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
